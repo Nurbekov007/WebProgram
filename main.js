@@ -28,7 +28,7 @@ document.addEventListener('DOMContentLoaded', () => {
   };
   document.querySelectorAll('.ph[data-photo]').forEach(el => usePhoto(el, el.dataset.photo));
   const heroBg = document.querySelector('.hero-bg');
-  if (heroBg) usePhoto(heroBg, 'hero.jpg');
+  if (heroBg) usePhoto(heroBg, 'images/hero.jpg');
 
   // 4. Smooth reveal of blocks
   const io = new IntersectionObserver((entries) => {
@@ -137,8 +137,16 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 });
 
+
 // ===== Static mode (GitHub Pages): forms work without a server =====
 document.addEventListener('DOMContentLoaded', () => {
+  const S = window.SITE || {};
+  const waLink = (text) => 'https://wa.me/' + (S.whatsapp || '') + '?text=' + encodeURIComponent(text);
+
+  // Contacts from config.js
+  document.querySelectorAll('[data-site]').forEach(el => { const v = S[el.dataset.site]; if (v) el.textContent = v; });
+  document.querySelectorAll('[data-wa]').forEach(a => { a.href = waLink('Hello! I have a question about Creative Studio.'); });
+
   // Preselect workshop from the link: register.html?workshop=3
   const sel = document.getElementById('workshop_id');
   const wid = new URLSearchParams(location.search).get('workshop');
@@ -152,19 +160,7 @@ document.addEventListener('DOMContentLoaded', () => {
     } catch (e) {}
   };
 
-  const showSuccess = (form, title, text, btnText, btnHref) => {
-    const box = document.createElement('div');
-    box.className = 'success-box';
-    const check = document.createElement('div'); check.className = 'check'; check.textContent = '✓';
-    const h = document.createElement('h2'); h.textContent = title;
-    const p = document.createElement('p'); p.textContent = text;
-    const n = document.createElement('p'); n.className = 'note';
-    n.textContent = 'Demo version: your data is saved only in this browser.';
-    const a = document.createElement('a'); a.className = 'btn btn-dark'; a.href = btnHref; a.textContent = btnText;
-    box.append(check, h, p, n, a);
-    form.replaceWith(box);
-    box.scrollIntoView({ behavior: 'smooth', block: 'center' });
-  };
+  const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text) n.textContent = text; return n; };
 
   const reg = document.getElementById('regForm');
   if (reg) reg.addEventListener('submit', (e) => {
@@ -172,8 +168,26 @@ document.addEventListener('DOMContentLoaded', () => {
     e.preventDefault();
     const d = Object.fromEntries(new FormData(reg));
     save('cs_bookings', d);
-    showSuccess(reg, 'Thank you, ' + d.full_name.trim().split(' ')[0] + '!',
-      'Your booking is received. We will contact you at ' + d.email + '.', 'Back to home', 'index.html');
+    const opt = sel.options[sel.selectedIndex];
+    const price = (+opt.dataset.price || 0) * (+d.guests || 1);
+    const parts = opt.textContent.trim().split(' — ');
+    const date = parts.length > 1 ? parts[parts.length - 1] : '';
+    const title = parts[0];
+    const msg = ["Hello! I'd like to book a workshop.", '',
+      'Workshop: ' + title, 'Date: ' + date, 'Guests: ' + d.guests,
+      'Estimated price: ' + price.toLocaleString('en-US') + ' ₸', '',
+      'Name: ' + d.full_name.trim(), 'Phone: ' + d.phone.trim(), 'Email: ' + d.email.trim()]
+      .concat(d.comment && d.comment.trim() ? ['Comment: ' + d.comment.trim()] : []).join('\n');
+    const url = waLink(msg);
+
+    const box = el('div', 'success-box');
+    const wa = el('a', 'btn btn-wa', 'Send on WhatsApp'); wa.href = url; wa.target = '_blank'; wa.rel = 'noopener'; wa.id = 'waLink';
+    const home = el('a', 'btn btn-dark', 'Back to home'); home.href = 'index.html';
+    box.append(el('div', 'check', '✓'), el('h2', '', 'Thank you, ' + d.full_name.trim().split(' ')[0] + '!'),
+      el('p', '', 'Your booking is received. Opening WhatsApp with your booking details…'), wa, home);
+    reg.replaceWith(box);
+    box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    setTimeout(() => { window.location.href = url; }, 2500);
   });
 
   const con = document.getElementById('contactForm');
@@ -182,6 +196,10 @@ document.addEventListener('DOMContentLoaded', () => {
     e.preventDefault();
     const d = Object.fromEntries(new FormData(con));
     save('cs_feedback', d);
-    showSuccess(con, 'Message sent', 'Thank you, ' + d.name.trim() + '! We will reply to you at ' + d.email + '.', 'Write again', 'contact.html');
+    const box = el('div', 'success-box');
+    const again = el('a', 'btn btn-dark', 'Write again'); again.href = 'contact.html';
+    box.append(el('div', 'check', '✓'), el('h2', '', 'Message sent'),
+      el('p', '', 'Thank you, ' + d.name.trim() + '! We will reply to you at ' + d.email + '.'), again);
+    con.replaceWith(box);
   });
 });
