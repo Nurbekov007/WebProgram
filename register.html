@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guest registration — Creative Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="">
+<header class="site-header" id="siteHeader">
+  <a class="logo" href="index.html"><span class="logo-mark">S</span><span>Creative<br>Studio</span></a>
+  <button class="burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
+  <nav class="nav" id="nav">
+          <a href="index.html" class="">Home</a>
+          <a href="workshops.html" class="">Workshops</a>
+          <a href="about.html" class="">About us</a>
+          <a href="register.html" class="active">Book now</a>
+          <a href="contact.html" class="">Contact</a>
+        <a href="register.html" class="btn btn-yellow btn-sm">Book now</a>
+  </nav>
+</header>
+<main>
+<section class="page-hero photo" style="--bg:url('../images/ph-register.jpg')">
+  <div class="shapes"><span class="sh s1"></span><span class="sh s2"></span><span class="sh s3"></span></div>
+  <h1>Book a workshop</h1>
+  <p>Guest registration form. We will confirm your booking.</p>
+</section>
+
+<section class="form-section">
+  <form class="form" method="post" id="regForm" novalidate>
+    
+    <div class="field ">
+      <label for="full_name">Full name</label>
+      <input type="text" id="full_name" name="full_name" value="" placeholder="Aigerim Tuleuova" required>
+      <small class="err"></small>
+    </div>
+
+    <div class="row">
+      <div class="field ">
+        <label for="email">E-mail</label>
+        <input type="email" id="email" name="email" value="" placeholder="name@mail.com" required>
+        <small class="err"></small>
+      </div>
+      <div class="field ">
+        <label for="phone">Phone</label>
+        <input type="tel" id="phone" name="phone" value="" placeholder="+7 700 000 00 00" required>
+        <small class="err"></small>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="field ">
+        <label for="workshop_id">Workshop</label>
+        <select id="workshop_id" name="workshop_id" required>
+          <option value="">Choose…</option>
+                      <option value="1" data-price="15000" >
+              Mirror Painting — January 10, 5:00 PM            </option>
+                      <option value="2" data-price="9000" >
+              Tote Bag Painting — January 12, 4:00 PM            </option>
+                      <option value="3" data-price="8000" >
+              Mug Painting — January 15, 6:00 PM            </option>
+                      <option value="4" data-price="18000" >
+              Clay Plant Pots — January 18, 11:00 AM            </option>
+                      <option value="5" data-price="20000" >
+              Your Own Tableware: Jugs &amp; Vases — January 22, 11:00 AM            </option>
+                      <option value="6" data-price="45000" >
+              Plates &amp; Pasta Bowls — January 25, 6:00 PM            </option>
+                      <option value="7" data-price="16000" >
+              Tufting: Mini Rug — January 28, 3:00 PM            </option>
+                      <option value="8" data-price="7000" >
+              Kids&#039; Creative Day — February 1, 12:00 PM            </option>
+                  </select>
+        <small class="err"></small>
+      </div>
+      <div class="field ">
+        <label for="guests">Number of guests</label>
+        <input type="number" id="guests" name="guests" min="1" max="10" value="1" required>
+        <small class="err"></small>
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="comment">Comment (optional)</label>
+      <textarea id="comment" name="comment" rows="3" placeholder="Wishes, allergies, occasion…"></textarea>
+    </div>
+
+    <div class="total" id="total" hidden>Estimated price: <b id="totalSum">0</b></div>
+
+    <button type="submit" class="btn btn-dark btn-wide">Submit booking</button>
+  </form>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="footer-grid">
+    <div>
+      <div class="footer-logo">Creative Studio</div>
+      <p>A place where imagination takes the lead. Paint, sculpt, create — together.</p>
+    </div>
+    <div>
+      <h4>Pages</h4>
+      <a href="index.html">Home</a>
+      <a href="workshops.html">Workshops</a>
+      <a href="about.html">About us</a>
+      <a href="index.html#faq">Q&amp;A</a>
+    </div>
+    <div>
+      <h4>Get in touch</h4>
+      <a href="register.html">Book now</a>
+      <a href="contact.html">Contact us</a>
+      <span>12 Tvorcheskaya St, Almaty</span>
+      <span>+7 (700) 000-00-00</span>
+    </div>
+  </div>
+  <div class="copy">© 2026 Creative Studio. All rights reserved.</div>
+</footer>
+<script src="js/main.js"></script>
+</body>
+</html>

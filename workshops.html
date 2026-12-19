@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Workshops — Creative Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="">
+<header class="site-header" id="siteHeader">
+  <a class="logo" href="index.html"><span class="logo-mark">S</span><span>Creative<br>Studio</span></a>
+  <button class="burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
+  <nav class="nav" id="nav">
+          <a href="index.html" class="">Home</a>
+          <a href="workshops.html" class="active">Workshops</a>
+          <a href="about.html" class="">About us</a>
+          <a href="register.html" class="">Book now</a>
+          <a href="contact.html" class="">Contact</a>
+        <a href="register.html" class="btn btn-yellow btn-sm">Book now</a>
+  </nav>
+</header>
+<main>
+<section class="page-hero photo light" style="--bg:url('../images/ph-workshops.jpg')">
+  <div class="shapes"><span class="sh s1"></span><span class="sh s2"></span><span class="sh s3"></span></div>
+  <h1>Workshops</h1>
+  <p>Choose what speaks to you. All materials are included in the price.</p>
+</section>
+
+<section class="catalog">
+  <div class="filters" id="filters">
+    <button class="chip active" data-filter="all">All</button>
+          <button class="chip" data-filter="Painting">Painting</button>
+          <button class="chip" data-filter="Ceramics">Ceramics</button>
+          <button class="chip" data-filter="Decor &amp; Crafts">Decor &amp; Crafts</button>
+      </div>
+  <div class="cards cards-4" id="catalog">
+        <article class="card" data-cat="Painting">
+      <div class="card-img ph" style="--tone:#e8316f"><span>Painting</span></div>
+      <h3>Mirror Painting</h3>
+      <p class="muted">Create a bright one-of-a-kind mirror with acrylic paints, guided by our artist.</p>
+      <ul class="facts">
+        <li>15,000 ₸</li>
+        <li>2.5 hours</li>
+        <li>All levels</li>
+        <li>January 10, 5:00 PM</li>
+      </ul>
+      <a class="btn btn-dark btn-sm" href="register.html?workshop=1">Book now</a>
+    </article>
+        <article class="card" data-cat="Painting">
+      <div class="card-img ph" style="--tone:#e8316f"><span>Painting</span></div>
+      <h3>Tote Bag Painting</h3>
+      <p class="muted">Paint a unique print on an eco bag — a gift for yourself or a loved one.</p>
+      <ul class="facts">
+        <li>9,000 ₸</li>
+        <li>2 hours</li>
+        <li>All levels</li>
+        <li>January 12, 4:00 PM</li>
+      </ul>
+      <a class="btn btn-dark btn-sm" href="register.html?workshop=2">Book now</a>
+    </article>
+        <article class="card" data-cat="Painting">
+      <div class="card-img ph" style="--tone:#e8316f"><span>Painting</span></div>
+      <h3>Mug Painting</h3>
+      <p class="muted">Paint ceramic mugs with special paints, firing included.</p>
+      <ul class="facts">
+        <li>8,000 ₸</li>
+        <li>2 hours</li>
+        <li>All levels</li>
+        <li>January 15, 6:00 PM</li>
+      </ul>
+      <a class="btn btn-dark btn-sm" href="register.html?workshop=3">Book now</a>
+    </article>
+        <article class="card" data-cat="Ceramics">
+      <div class="card-img ph" style="--tone:#c4623d"><span>Ceramics</span></div>
+      <h3>Clay Plant Pots</h3>
+      <p class="muted">Shape and decorate your own pot for your favorite cactus.</p>
+      <ul class="facts">
+        <li>18,000 ₸</li>
+        <li>1 day</li>
+        <li>All levels</li>
+        <li>January 18, 11:00 AM</li>
+      </ul>
+      <a class="btn btn-dark btn-sm" href="register.html?workshop=4">Book now</a>
+    </article>
+        <article class="card" data-cat="Ceramics">
+      <div class="card-img ph" style="--tone:#c4623d"><span>Ceramics</span></div>
+      <h3>Your Own Tableware: Jugs &amp; Vases</h3>
+      <p class="muted">Hand-building from shape to glaze.</p>
+      <ul class="facts">
+        <li>20,000 ₸</li>
+        <li>1 day</li>
+        <li>All levels</li>
+        <li>January 22, 11:00 AM</li>
+      </ul>
+      <a class="btn btn-dark btn-sm" href="register.html?workshop=5">Book now</a>
+    </article>
+        <article class="card" data-cat="Ceramics">
+      <div class="card-img ph" style="--tone:#c4623d"><span>Ceramics</span></div>
+      <h3>Plates &amp; Pasta Bowls</h3>
+      <p class="muted">A 4-session course for those who have tried clay before.</p>
+      <ul class="facts">
+        <li>45,000 ₸</li>
+        <li>4 sessions × 2.5 h</li>
+        <li>Intermediate</li>
+        <li>January 25, 6:00 PM</li>
+      </ul>
+      <a class="btn btn-dark btn-sm" href="register.html?workshop=6">Book now</a>
+    </article>
+        <article class="card" data-cat="Decor &amp; Crafts">
+      <div class="card-img ph" style="--tone:#f5e27a"><span>Decor &amp; Crafts</span></div>
+      <h3>Tufting: Mini Rug</h3>
+      <p class="muted">Make a mini rug on a tufting frame from bright yarn.</p>
+      <ul class="facts">
+        <li>16,000 ₸</li>
+        <li>3 hours</li>
+        <li>All levels</li>
+        <li>January 28, 3:00 PM</li>
+      </ul>
+      <a class="btn btn-dark btn-sm" href="register.html?workshop=7">Book now</a>
+    </article>
+        <article class="card" data-cat="Decor &amp; Crafts">
+      <div class="card-img ph" style="--tone:#f5e27a"><span>Decor &amp; Crafts</span></div>
+      <h3>Kids&#039; Creative Day</h3>
+      <p class="muted">Draw, sculpt and glue together with our host. For kids aged 6–12.</p>
+      <ul class="facts">
+        <li>7,000 ₸</li>
+        <li>2 hours</li>
+        <li>Kids 6–12</li>
+        <li>February 1, 12:00 PM</li>
+      </ul>
+      <a class="btn btn-dark btn-sm" href="register.html?workshop=8">Book now</a>
+    </article>
+      </div>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="footer-grid">
+    <div>
+      <div class="footer-logo">Creative Studio</div>
+      <p>A place where imagination takes the lead. Paint, sculpt, create — together.</p>
+    </div>
+    <div>
+      <h4>Pages</h4>
+      <a href="index.html">Home</a>
+      <a href="workshops.html">Workshops</a>
+      <a href="about.html">About us</a>
+      <a href="index.html#faq">Q&amp;A</a>
+    </div>
+    <div>
+      <h4>Get in touch</h4>
+      <a href="register.html">Book now</a>
+      <a href="contact.html">Contact us</a>
+      <span>12 Tvorcheskaya St, Almaty</span>
+      <span>+7 (700) 000-00-00</span>
+    </div>
+  </div>
+  <div class="copy">© 2026 Creative Studio. All rights reserved.</div>
+</footer>
+<script src="js/main.js"></script>
+</body>
+</html>

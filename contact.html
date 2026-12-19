@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact us — Creative Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="">
+<header class="site-header" id="siteHeader">
+  <a class="logo" href="index.html"><span class="logo-mark">S</span><span>Creative<br>Studio</span></a>
+  <button class="burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
+  <nav class="nav" id="nav">
+          <a href="index.html" class="">Home</a>
+          <a href="workshops.html" class="">Workshops</a>
+          <a href="about.html" class="">About us</a>
+          <a href="register.html" class="">Book now</a>
+          <a href="contact.html" class="active">Contact</a>
+        <a href="register.html" class="btn btn-yellow btn-sm">Book now</a>
+  </nav>
+</header>
+<main>
+<section class="page-hero photo" style="--bg:url('../images/ph-contact.jpg')">
+  <div class="shapes"><span class="sh s1"></span><span class="sh s2"></span><span class="sh s3"></span></div>
+  <h1>Contact us</h1>
+  <p>Have a question, idea or review? Write to us.</p>
+</section>
+
+<section class="contact-wrap">
+  <aside class="contact-info">
+    <h2>Get in touch</h2>
+    <p><b>Address</b><br>12 Tvorcheskaya St, Almaty</p>
+    <p><b>Phone</b><br>+7 (700) 000-00-00</p>
+    <p><b>Email</b><br>hello@studio.kz</p>
+    <p><b>Opening hours</b><br>Daily, 10:00 – 21:00</p>
+  </aside>
+
+  <div class="form-card">
+      <form class="form" method="post" id="contactForm" novalidate>
+            <div class="row">
+        <div class="field ">
+          <label for="name">Name</label>
+          <input type="text" id="name" name="name" value="" required>
+          <small class="err"></small>
+        </div>
+        <div class="field ">
+          <label for="email">E-mail</label>
+          <input type="email" id="email" name="email" value="" required>
+          <small class="err"></small>
+        </div>
+      </div>
+      <div class="field ">
+        <label for="subject">Subject</label>
+        <input type="text" id="subject" name="subject" value="" required>
+        <small class="err"></small>
+      </div>
+      <div class="field ">
+        <label for="message">Message <span class="counter" id="counter">0/500</span></label>
+        <textarea id="message" name="message" rows="5" maxlength="500" required></textarea>
+        <small class="err"></small>
+      </div>
+      <button type="submit" class="btn btn-dark btn-wide">Send</button>
+    </form>
+    </div>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="footer-grid">
+    <div>
+      <div class="footer-logo">Creative Studio</div>
+      <p>A place where imagination takes the lead. Paint, sculpt, create — together.</p>
+    </div>
+    <div>
+      <h4>Pages</h4>
+      <a href="index.html">Home</a>
+      <a href="workshops.html">Workshops</a>
+      <a href="about.html">About us</a>
+      <a href="index.html#faq">Q&amp;A</a>
+    </div>
+    <div>
+      <h4>Get in touch</h4>
+      <a href="register.html">Book now</a>
+      <a href="contact.html">Contact us</a>
+      <span>12 Tvorcheskaya St, Almaty</span>
+      <span>+7 (700) 000-00-00</span>
+    </div>
+  </div>
+  <div class="copy">© 2026 Creative Studio. All rights reserved.</div>
+</footer>
+<script src="js/main.js"></script>
+</body>
+</html>
