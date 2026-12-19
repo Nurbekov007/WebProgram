@@ -28,7 +28,7 @@ document.addEventListener('DOMContentLoaded', () => {
   };
   document.querySelectorAll('.ph[data-photo]').forEach(el => usePhoto(el, el.dataset.photo));
   const heroBg = document.querySelector('.hero-bg');
-  if (heroBg) usePhoto(heroBg, 'images/hero.jpg');
+  if (heroBg) usePhoto(heroBg, 'hero.jpg');
 
   // 4. Smooth reveal of blocks
   const io = new IntersectionObserver((entries) => {
